@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#B5093A">
+<meta name="description" content="Çiğköfteci Ömer Usta — geleneksel çiğköfte ve enfes waffle'lar. Menümüzü inceleyin.">
+<title>Çiğköfteci Ömer Usta</title>
+<link rel="icon" href="images/logo-emblem.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#B5093A; --red-dark:#94072F; --red-soft:#FDF3F5; --pill:#FCE4EA;
+    --ink:#141414; --muted:#6B6B6B; --line:#ECECEC;
+    --radius:14px; --container:975px; --nav-h:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  h1,h2,h3,.brand,.btn,.stat b,.price{font-family:Montserrat,sans-serif}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{width:min(var(--container),100% - 32px);margin-inline:auto}
+  :focus-visible{outline:3px solid rgba(181,9,58,.35);outline-offset:2px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;inset:0 0 auto;height:calc(var(--nav-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:var(--red);z-index:60;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+  .nav .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:19px;white-space:nowrap}
+  .emblem{width:36px;height:36px;flex:none}
+  .nav ul{display:flex;gap:32px;list-style:none}
+  .nav ul a{color:rgba(255,255,255,.8);font:700 15px Montserrat,sans-serif;padding-bottom:3px;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+  .nav ul a:hover{color:#fff}
+  .nav ul a.active{color:#fff;border-color:#fff}
+
+  .page{display:none}
+  .page.show{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;
+    background:var(--red) url("images/hero.jpg") center/cover no-repeat}
+  .hero .container{position:relative;z-index:1;padding:calc(var(--nav-h) + 30px) 0 70px}
+  .logo-box{width:112px;height:112px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:22px;padding:8px}
+  .logo-box .emblem{width:34px;height:34px;margin-bottom:3px}
+  .logo-box span{font:600 17px/1.02 Oswald,'Arial Narrow',sans-serif;color:#C8102E;text-align:center;letter-spacing:-.2px;white-space:nowrap}
+  .logo-box span b{display:block;font-weight:600;font-size:21px}
+  .hero h1{font-size:clamp(34px,5vw,57px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:22px}
+  .hero p{font-size:clamp(16px,1.6vw,19.5px);max-width:372px;line-height:1.5;color:rgba(255,255,255,.92);margin-bottom:30px}
+  .btn{display:inline-block;font-weight:700;font-size:15px;border-radius:999px;padding:15px 40px;transition:.25s}
+  .btn-white{background:#fff;color:var(--red)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+  .btn-red{background:var(--red);color:#fff;padding:12px 40px}
+  .btn-red:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(181,9,58,.3)}
+  .stats{display:flex;margin-top:46px}
+  .stat{padding-right:32px}
+  .stat+.stat{padding-left:32px;border-left:1px solid rgba(255,255,255,.35)}
+  .stat b{display:block;font-size:25px;font-weight:700}
+  .stat small{font-size:12.5px;color:rgba(255,255,255,.88)}
+  .scroll-down{position:absolute;z-index:1;bottom:22px;left:50%;translate:-50% 0;color:#fff;opacity:.85;animation:bob 1.8s ease-in-out infinite;padding:6px}
+  @keyframes bob{50%{transform:translateY(7px)}}
+
+  /* ---------- HOME SECTIONS ---------- */
+  .section{padding:96px 0}
+  .title{text-align:center;font-size:clamp(28px,3.4vw,38px);font-weight:700;letter-spacing:-.5px}
+  .title::after,.quote::before{content:"";display:block;width:48px;height:3px;background:var(--red);border-radius:3px;margin:18px auto 0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .featured .grid{margin:56px 0 48px}
+  .center{text-align:center}
+  .quote{background:var(--red-soft);padding:110px 0;text-align:center;border-bottom:1px solid #F6DCE2}
+  .quote::before{margin:0 auto 30px}
+  .quote h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.5px}
+
+  /* ---------- KART ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+  .media{height:176px;background:#fff;overflow:hidden}
+  .featured .media{height:208px}
+  .media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .media img.contain{object-fit:contain}
+  .card:hover .media img{transform:scale(1.04)}
+  .badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--red);color:#fff;font:700 12px Montserrat,sans-serif;padding:5px 10px;border-radius:999px}
+  .body{padding:20px 20px 24px}
+  .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .card h3{font-size:16px;font-weight:700;line-height:1.3}
+  .featured .card h3{font-size:18px}
+  .price{color:var(--red);font-weight:700;font-size:16px;white-space:nowrap}
+  .card p{color:var(--muted);font-size:14px;line-height:1.65}
+
+  /* ---------- MENÜ ---------- */
+  .menu-hero{position:relative;overflow:hidden;background:var(--red);color:#fff;text-align:center;padding:calc(var(--nav-h) + 70px) 0 100px}
+  .menu-hero::before,.menu-hero::after{content:"";position:absolute;border-radius:50%;border:60px solid rgba(255,255,255,.035)}
+  .menu-hero::before{width:520px;height:520px;right:-140px;top:-120px}
+  .menu-hero::after{width:380px;height:380px;left:-120px;bottom:-200px}
+  .menu-hero .container{position:relative}
+  .menu-hero h1{font-size:clamp(38px,4.6vw,50px);font-weight:800;margin-bottom:14px}
+  .menu-hero p{font-size:clamp(15px,1.6vw,18px);max-width:460px;margin:auto;line-height:1.55;color:rgba(255,255,255,.92)}
+  .table-tag{display:inline-block;margin-top:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 16px;border-radius:999px;font-weight:600;font-size:14px}
+  .tabs{position:sticky;top:calc(var(--nav-h) + env(safe-area-inset-top));background:#fff;border-bottom:1px solid var(--line);z-index:40}
+  .tabs .container{display:flex;overflow-x:auto;scrollbar-width:none}
+  .tabs .container::-webkit-scrollbar{display:none}
+  .tab{background:none;border:0;cursor:pointer;padding:16px 24px;font:600 15px Inter,sans-serif;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:.2s}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--red);border-color:var(--red)}
+  .cat{padding:80px 0 72px;animation:fade .4s ease}
+  .cat-title{font-size:30px;font-weight:700;padding-left:18px;border-left:4px solid var(--red);line-height:1.1;margin-bottom:40px}
+  .sub{display:flex;align-items:center;gap:14px;margin:8px 0 26px}
+  .sub span{background:var(--pill);color:var(--red);font:600 12px Inter,sans-serif;padding:6px 11px;border-radius:999px}
+  .sub::after{content:"";flex:1;height:1px;background:var(--line)}
+  .group+.group{margin-top:56px}
+  .note{background:var(--red-soft);text-align:center;color:var(--muted);font-size:13px;padding:30px 20px;border-block:1px solid #F6DCE2}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:46px 0 calc(30px + env(safe-area-inset-bottom));text-align:center}
+  footer .emblem{width:44px;height:44px;margin:0 auto 22px;display:block}
+  .f-links{display:flex;gap:24px;justify-content:center;font-size:15px;color:#333;margin-bottom:22px}
+  .f-links a:hover,.f-contact a:hover{color:var(--red)}
+  .f-contact{display:flex;gap:10px 26px;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:15px}
+  .f-contact a{display:flex;gap:8px;align-items:center;transition:.2s;padding:4px 0}
+  .f-contact svg{width:18px;height:18px}
+  .f-line{width:64px;height:2px;background:var(--red);margin:18px auto 22px}
+  footer small{color:var(--muted);font-size:12px}
+
+  .to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(181,9,58,.35);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+  .to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .to-top svg{width:20px;height:20px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+  /* ---------- MOBİL ---------- */
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+  @media (max-width:600px){
+    :root{--nav-h:58px}
+    .grid{grid-template-columns:1fr;gap:16px}
+    .brand{font-size:15px;gap:9px}.nav .emblem{width:32px;height:32px}
+    .nav ul{gap:18px}.nav ul a{font-size:14px}
+    .hero{background-position:62% center}
+    .hero::before{content:"";position:absolute;inset:0;background:rgba(181,9,58,.35)}
+    .section{padding:70px 0}
+    .menu-hero{padding:calc(var(--nav-h) + 40px) 0 56px}
+    .cat{padding:44px 0 56px}
+    .cat-title{font-size:26px;margin-bottom:28px}
+    .tab{padding:15px 18px;flex:1}
+    .media{height:190px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emblem" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#C8102E"/>
+    <circle cx="50" cy="50" r="44.5" fill="none" stroke="#fff" stroke-width="2.6"/>
+    <circle cx="50" cy="50" r="38.5" fill="#fff"/>
+    <g stroke="#C8102E" stroke-width="1.6" stroke-linecap="round"><path d="M18 58 L36 79"/><path d="M17 64 L32 81.5"/><path d="M19.5 52.5 L40 76"/><path d="M22 70 L29 78.5"/></g>
+    <path d="M50 86 V30" stroke="#C8102E" stroke-width="3.4" stroke-linecap="round"/>
+    <g fill="#C8102E">
+      <path d="M50 18 C55 22 55 29 50 33 C45 29 45 22 50 18Z"/>
+      <path d="M49 36 C42 35 38 31 37 25 C44 26 48 30 49 36Z"/><path d="M51 36 C58 35 62 31 63 25 C56 26 52 30 51 36Z"/>
+      <path d="M49 45 C42 44 37.5 40 36.5 34 C43.5 35 48 39 49 45Z"/><path d="M51 45 C58 44 62.5 40 63.5 34 C56.5 35 52 39 51 45Z"/>
+      <path d="M49 54 C42 53 37.5 49 36.5 43 C43.5 44 48 48 49 54Z"/><path d="M51 54 C58 53 62.5 49 63.5 43 C56.5 44 52 48 51 54Z"/>
+      <path d="M49 63 C42.5 62 38.5 58 37.5 52.5 C44 53.5 48 57 49 63Z"/><path d="M51 63 C57.5 62 61.5 58 62.5 52.5 C56 53.5 52 57 51 63Z"/>
+    </g>
+  </symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+</svg>
+
+<nav class="nav">
+  <div class="container">
+    <a href="#" class="brand"><svg class="emblem"><use href="#emblem"/></svg>Çiğköfteci Ömer Usta</a>
+    <ul>
+      <li><a href="#" data-link="home">Ana Sayfa</a></li>
+      <li><a href="#menu" data-link="menu">Menü</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= ANA SAYFA ================= -->
+<main class="page" id="page-home">
+  <section class="hero">
+    <div class="container">
+      <div class="logo-box reveal"><svg class="emblem"><use href="#emblem"/></svg><span>Çiğköfteci<b>Ömer Usta</b></span></div>
+      <h1 class="reveal">Lezzet Bir Isırım Uzağınızda</h1>
+      <p class="reveal">Geleneksel çiğköfte ve enfes waffle'larla dolu bir dünya sizi bekliyor.</p>
+      <a href="#menu" class="btn btn-white reveal">Menüyü Gör</a>
+      <div class="stats reveal">
+        <div class="stat"><b data-count="20">20+</b><small>Yıllık Deneyim</small></div>
+        <div class="stat"><b data-count="25">25+</b><small>Çeşit Ürün</small></div>
+      </div>
+    </div>
+    <a href="#featured" class="scroll-down" aria-label="Aşağı kaydır">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </section>
+
+  <section class="section featured" id="featured">
+    <div class="container">
+      <h2 class="title reveal">Öne Çıkan Lezzetler</h2>
+      <div class="grid" id="featured-grid"></div>
+      <div class="center reveal"><a href="#menu" class="btn btn-red">Tüm Menüyü Gör</a></div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="container"><h2 class="reveal">"2005'den bu yana aynı tutku, aynı lezzet."</h2></div>
+  </section>
+</main>
+
+<!-- ================= MENÜ ================= -->
+<main class="page" id="page-menu">
+  <section class="menu-hero">
+    <div class="container">
+      <h1>Menü</h1>
+      <p>Taze malzemeler, özel tarifler ve sevgiyle hazırlanan lezzetler</p>
+      <div class="table-tag" id="table-tag" hidden></div>
+    </div>
+  </section>
+  <div class="tabs"><div class="container" id="tabs" role="tablist"></div></div>
+  <div class="container" id="menu-content"></div>
+  <div class="note">Fiyatlarımız KDV dahildir. Menümüz mevsimsel değişiklik gösterebilir.</div>
+</main>
+
+<footer>
+  <svg class="emblem"><use href="#emblem"/></svg>
+  <div class="f-links"><a href="#">Ana Sayfa</a><a href="#menu">Menü</a></div>
+  <div class="f-contact">
+    <a href="tel:+905307143404"><svg><use href="#phone"/></svg>0530 714 34 04</a>
+    <a href="tel:+903267133404"><svg><use href="#phone"/></svg>0326 713 34 04</a>
+    <a href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:22px;height:22px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+  </div>
+  <div class="f-line"></div>
+  <small>© 2026 Çiğköfteci Ömer Usta. Tüm hakları saklıdır.</small>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="Yukarı çık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+/* =====================================================================
+   MENÜ VERİSİ — fiyat değiştirmek / ürün eklemek için sadece burayı düzenle.
+   img: images/ klasöründeki dosya   contain: fotoğrafı kırpmadan sığdır
+   ===================================================================== */
+const D = g => `Taze marul , Domates , Turşu ve Nar Ekşisi (${g}) Çiğköfte`;
+const K = (g,l) => `Yanında limon, nar ekşisi ve taze sebzelerle servis edilen tabak (${g}) Çiğköfte ve ${l} Lavaş`;
+
+const MENU = [
+  { id:"cigkofte", name:"Çiğköfte", groups:[
+    { name:"Dürümler", items:[
+      {n:"Çiğköfte Dürüm",p:140,d:D("100 gr"),img:"durum.jpg"},
+      {n:"Mega Çiğköfte Dürüm",p:50,d:D("130gr"),img:"durum.jpg"},
+      {n:"Double Çiğköfte Dürüm",p:55,d:D("150gr"),img:"durum.jpg"},
+      {n:"Ultra Mega Çiğköfte Dürüm",p:60,d:D("200gr"),img:"durum.jpg"},
+      {n:"Doritoslu Çiğköfte Dürüm",p:55,d:D("100gr"),img:"doritoslu-durum.jpg"},
+      {n:"Doritoslu Mega Çiğköfte Dürüm",p:60,d:D("130gr"),img:"doritoslu-durum.jpg"},
+      {n:"Doritoslu Double Çiğköfte Dürüm",p:65,d:D("150gr"),img:"doritoslu-durum.jpg"},
+      {n:"Doritoslu Ultra Mega Çiğköfte Dürüm",p:75,d:D("200gr"),img:"doritoslu-durum.jpg"},
+    ]},
+    { name:"Kiloluk", items:[
+      {n:"Yarım Porsiyon",p:55,d:K("200gr",2),img:"tabak.jpg"},
+      {n:"Tam Porsiyon",p:50,d:K("400gr",4),img:"tabak.jpg"},
+      {n:"Yarım Kilo",p:20,d:K("500gr",5),img:"tabak.jpg"},
+      {n:"Aile Boyu",p:60,d:K("600gr",6),img:"tabak.jpg"},
+      {n:"4 Kişilik Porsiyon",p:110,d:K("800gr",8),img:"tabak.jpg"},
+      {n:"1 Kilo (KAMPANYA) Çiğköfte",p:200,d:K("1000gr",10),img:"tabak.jpg"},
+    ]},
+  ]},
+  { id:"waffle", name:"Waffle", groups:[{ items:[
+      {n:"Çilekli Waffle",p:150,d:"Çilek, çilek sosu ve beyaz çikolata ile servis edilen özel waffle",img:"cilekli-waffle.jpg"},
+      {n:"Muzlu Waffle",p:150,d:"Muz, çikolata ve frambuaz ile hazırlanan waffle",img:"muzlu-waffle.jpg"},
+      {n:"Oreo'lu Waffle",p:150,d:"Muz, çilek, bitter çikolata ve Oreo parçalarıyla",img:"oreolu-waffle.jpg"},
+      {n:"Lotuslu Waffle",p:150,d:"Muz, antep fıstığı sosu ve Lotus bisküvi (isteğe bağlı) ile",img:"lotuslu-waffle.jpg"},
+      {n:"Mix Waffle",p:150,d:"Muz, çilek ve seçeceğiniz soslarla hazırlanan karışık waffle",img:"mix-waffle.jpg"},
+      {n:"Atom Waffle",p:150,d:"Çilek, muz, ananas, kivi, çilek sosu, çikolata sosu ve bitter çikolata sosuyla",img:"atom-waffle.jpg"},
+      {n:"Kova Waffle",p:250,d:"Özel kovada servis edilen , bütün süslemeler mevcut",img:"kova-waffle.jpg"},
+      {n:"Bardak Waffle",p:150,d:"Bardakta servis edilen waffle, bütün süslemeler mevcut",img:"bardak-waffle.jpg"},
+      {n:"Küçük Bardak Waffle",p:100,d:"Küçük bardakta servis edilen waffle, bütün süslemeler mevcut",img:"kucuk-bardak-waffle.jpg"},
+  ]}]},
+  { id:"icecekler", name:"İçecekler", groups:[{ items:[
+      {n:"Ayran",p:20,img:"ayran.jpg"},
+      {n:"Küçük Ayran",p:15,img:"kucuk-ayran.jpg"},
+      {n:"Şalgam",p:20,img:"salgam.jpg"},
+      {n:"Kutu İçecekler",p:35,img:"kutu.jpg"},
+      {n:"Cam İçecekler",p:30,img:"cam.jpg"},
+      {n:"1 Lt Ayran",p:40,img:"1lt-ayran.jpg"},
+      {n:"1 Lt Pet İçecekler",p:40,img:"pet.jpg"},
+      {n:"Meyveli Soda",p:25,img:"meyveli-soda.jpg"},
+      {n:"Sade Soda",p:20,img:"sade-soda.jpg"},
+      {n:"Su",p:10,img:"su.jpg"},
+  ]}]},
+];
+const FEATURED = [
+  {n:"Çiğköfte Dürüm",badge:"En Çok Satan",d:D("100 gr"),img:"durum.jpg"},
+  {n:"Kova Waffle",badge:"Yeni",d:"Özel kovada servis edilen , bütün süslemeler mevcut",img:"kova-waffle.jpg"},
+  {n:"1 Kg (KAMPANYA) Çiğköfte",badge:"Özel",d:K("1000gr",10),img:"tabak.jpg",contain:true},
+];
+
+/* ============ RENDER ============ */
+const $ = s => document.querySelector(s);
+const card = (it, showPrice=true) => `
+  <article class="card reveal">
+    ${it.badge ? `<span class="badge">${it.badge}</span>` : ""}
+    <div class="media"><img src="images/${it.img}" alt="${it.n}" loading="lazy" decoding="async"${it.contain?' class="contain"':''}></div>
+    <div class="body">
+      <div class="row"><h3>${it.n}</h3>${showPrice && it.p!=null ? `<span class="price">₺${it.p}</span>` : ""}</div>
+      ${it.d ? `<p>${it.d}</p>` : ""}
+    </div>
+  </article>`;
+
+$("#featured-grid").innerHTML = FEATURED.map(i => card(i,false)).join("");
+$("#tabs").innerHTML = MENU.map(c => `<button class="tab" role="tab" data-tab="${c.id}">${c.name}</button>`).join("");
+
+function showCat(id){
+  const c = MENU.find(x => x.id === id) || MENU[0];
+  document.querySelectorAll(".tab").forEach(t => { const on = t.dataset.tab === c.id; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
+  $("#menu-content").innerHTML = `<section class="cat"><h2 class="cat-title">${c.name}</h2>${
+    c.groups.map(g => `<div class="group">${g.name ? `<div class="sub"><span>${g.name}</span></div>` : ""}
+      <div class="grid">${g.items.map(i => card(i)).join("")}</div></div>`).join("")}</section>`;
+  observe();
+}
+$("#tabs").addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (!t) return;
+  history.replaceState(null, "", location.search + "#menu/" + t.dataset.tab);
+  showCat(t.dataset.tab);
+  const top = $(".menu-hero").offsetHeight - $(".nav").offsetHeight;
+  if (scrollY > top) scrollTo({top, behavior:"smooth"});
+});
+
+/* ============ YÖNLENDİRME ============
+   QR kod linki:  siteadresi.com/?masa=5  → menü direkt açılır, üstte "Masa 5" yazar
+                  siteadresi.com/#menu    → menü direkt açılır */
+const masa = new URLSearchParams(location.search).get("masa");
+if (masa) { $("#table-tag").hidden = false; $("#table-tag").textContent = "Masa " + masa; if (!location.hash) history.replaceState(null, "", location.search + "#menu"); }
+
+function route(){
+  const h = location.hash.slice(1);
+  if (h === "featured") return;
+  const isMenu = h.startsWith("menu");
+  $("#page-home").classList.toggle("show", !isMenu);
+  $("#page-menu").classList.toggle("show", isMenu);
+  document.querySelectorAll("[data-link]").forEach(a => a.classList.toggle("active", a.dataset.link === (isMenu ? "menu" : "home")));
+  document.title = isMenu ? "Menü | Çiğköfteci Ömer Usta" : "Çiğköfteci Ömer Usta";
+  if (isMenu) showCat(h.split("/")[1]);
+  scrollTo({top:0, behavior:"instant"});
+  observe();
+}
+addEventListener("hashchange", route);
+
+/* ============ ANİMASYONLAR ============ */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+  e.target.querySelectorAll("[data-count]").forEach(countUp);
+}), {threshold:.1});
+function observe(){
+  document.querySelectorAll(".page.show .reveal:not(.in)").forEach(el => {
+    const p = el.parentElement;
+    el.style.transitionDelay = p.classList.contains("grid") ? ([...p.children].indexOf(el) % 3) * 90 + "ms" : "0ms";
+    io.observe(el);
+  });
+}
+function countUp(el){
+  const end = +el.dataset.count, t0 = performance.now();
+  const step = t => { const k = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + "+"; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const toTop = $("#to-top");
+toTop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
+addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 800), {passive:true});
+
+route();
+</script>
+</body>
+</html>
